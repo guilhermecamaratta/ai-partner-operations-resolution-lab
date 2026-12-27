@@ -32,7 +32,7 @@ export const sources = {
   cases: {
     kind: "Synthetic data",
     title: "Support cases",
-    text: `${count(all.cases)} generated cases over ${WEEKS} weeks, from a fixed seed. Five topics, three partner types.`,
+    text: `${count(all.cases)} generated cases over ${WEEKS} weeks, from a fixed seed. Five topics, three types of gym and studio.`,
     limit:
       "The figures describe the generated data only. They are not an industry reference.",
   },
@@ -77,25 +77,26 @@ const list = [
     slug: "vision",
     group: "Vision",
     minutes: 1,
-    title: "The right path for every partner question",
+    title: "Faster answers for gyms and studios",
     sources: ["rules"],
     points: [
+      "The platform connects companies, their employees, and gyms and studios. This study is about the gyms and studios, called partners.",
       "Partners get a clear answer when the question is simple and the records agree.",
       "A person takes over when money, access or doubt is involved.",
       "Rules choose the path first. AI may help later, only if it improves results.",
     ],
     notes:
-      "Open with the idea, not the technology. The product is a workspace where a partner always knows what happens next and who is responsible.",
+      "Open with the business. Companies pay for the benefit, employees use it, and gyms and studios receive the visits. The product is a workspace where a gym always knows what happens next and who is responsible.",
   },
   {
     slug: "journey",
     group: "Vision",
     minutes: 1.5,
-    title: "New partners stop at two points, both in the first weeks",
+    title: "New gyms and studios stop at two points, both in the first weeks",
     sources: ["journey", "cases"],
     points: [
-      `Only ${percent(steps[4].ofStart)} of new partners reach steady work.`,
-      `${steps[1].lost} stop before the first job and ${steps[2].lost} before a first payment they understand.`,
+      `Only ${percent(steps[4].ofStart)} of new partners reach steady visits.`,
+      `${steps[1].lost} stop before the first visit and ${steps[2].lost} before a first payment they understand.`,
       "After week 5, most partners stay.",
     ],
     notes:

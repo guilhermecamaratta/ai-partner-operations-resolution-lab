@@ -7,7 +7,7 @@ import {
   RotateCcw,
   Search,
 } from "lucide-react";
-import { Range, Tabs, downloadJson } from "../ui/stage.jsx";
+import { Range, Tabs, downloadJson, useCompact } from "../ui/stage.jsx";
 import { CumulativeChart, discountText } from "../ui/charts.jsx";
 import {
   ELIGIBLE,
@@ -149,9 +149,12 @@ function Program() {
         </section>
         <section className="card">
           <h2>Cumulative result</h2>
-          <div className="chart-scroll" data-scroll>
-            <CumulativeChart inputs={inputs} single height={290} />
-          </div>
+          <CumulativeChart
+            inputs={inputs}
+            single
+            height={290}
+            compact={useCompact()}
+          />
         </section>
         <div className="years">
           {r.years.map((year) => (

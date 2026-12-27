@@ -1,9 +1,9 @@
 {
   "name": "ai-partner-operations-resolution-lab",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Personal product study: partner support diagnosis, feature priorities, program economics, a guided resolution prototype and a bounded AI analyst. Synthetic data only.",
+  "description": "Product study for a fictional corporate wellness marketplace that connects companies, their employees, and gyms and studios: how to answer gyms faster so they stay. Interactive presentation, lab, prototype and AI analyst. Synthetic data only.",
   "author": "Guilherme Camaratta",
   "repository": {
     "type": "git",

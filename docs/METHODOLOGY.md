@@ -4,7 +4,7 @@ All figures are synthetic or calculated from stated assumptions. Money is in ill
 
 ## Data
 
-`src/data/dataset.js` creates 26 weeks of support cases for 940 fictional partners and a separate cohort of 620 new partners. Each topic has an authored share, a chance of a repeat contact and a handling time. A fixed seed makes every run identical. The five partners in the prototype are written by hand. No external data is imported.
+`src/data/dataset.js` creates 26 weeks of support cases for 940 fictional gyms and studios, called partners, and a separate group of 620 new partners. Each topic has an authored share, a chance of a repeat contact and a handling time. A fixed seed makes every run identical. The five partners in the prototype are written by hand. No external data is imported.
 
 ## Support figures
 

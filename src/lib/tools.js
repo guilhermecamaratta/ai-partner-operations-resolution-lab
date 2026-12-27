@@ -55,7 +55,7 @@ export const toolkit = createToolkit([
   {
     name: "get_partner_journey",
     description:
-      "Read how many new synthetic partners reach each step, from joining to steady work.",
+      "Read how many new synthetic partners reach each step, from joining to steady visits.",
     parameters: schema(),
     run: () => ({
       provenance: "synthetic cohort of new partners",

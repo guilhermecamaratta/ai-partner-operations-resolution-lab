@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   ArrowRight,
   Ban,
@@ -44,6 +44,32 @@ import {
   topicTable,
 } from "../lib/model.js";
 import { slides } from "./slides.js";
+import { useHint, useLive } from "../ui/hint.jsx";
+import {
+  askHints,
+  balanceHints,
+  coreHints,
+  cutHint,
+  diagnosisHints,
+  featureHints,
+  gateHint,
+  goalHints,
+  healthHint,
+  journeyHint,
+  laneHints,
+  measureHints,
+  momentHints,
+  noteHints,
+  pathHints,
+  planNotes,
+  promiseHints,
+  rankHint,
+  rankTerms,
+  releaseHints,
+  scenarioHint,
+  toolHints,
+  valueHint,
+} from "./hints.js";
 
 const all = summarize();
 const topics = topicTable();
@@ -58,7 +84,10 @@ function Frame({ slide, children, wide = false }) {
     <article className={`slide slide--${slide.slug}`} data-slide={slide.number}>
       <header className="slide-head">
         <div>
-          <p>{slide.group}</p>
+          <p>
+            {slide.group}
+            <span>Corporate wellness marketplace, gym and studio partners</span>
+          </p>
           <h2 className={wide ? "is-wide" : ""}>{slide.title}</h2>
         </div>
         <Mark />
@@ -77,6 +106,7 @@ function Frame({ slide, children, wide = false }) {
 }
 
 function Vision({ slide }) {
+  const bind = useHint();
   return (
     <article className="slide slide--vision" data-slide={slide.number}>
       <div className="vision-copy">
@@ -84,23 +114,24 @@ function Vision({ slide }) {
           <Mark />
           Partner Lab
         </p>
-        <span className="chip chip--gold">One-year product vision</span>
+        <span className="chip chip--sun">Corporate wellness marketplace</span>
         <h2>{slide.title}</h2>
         <p>
-          A workspace where partners always know what happens next and who is
-          responsible. Rules and approved records choose the route. A person is
-          one step away on every one of them.
+          Companies offer a wellness benefit. Employees choose where to
+          exercise. Gyms and studios receive the visits and are paid for them.
+          This study is about the gyms and studios: how to answer their
+          questions sooner, so they stay and grow.
         </p>
         <ul>
-          <li>
+          <li {...bind(promiseHints.stay)}>
             <Check size={18} />
             More partners past week 12
           </li>
-          <li>
+          <li {...bind(promiseHints.repeat)}>
             <Check size={18} />
             Fewer repeat contacts
           </li>
-          <li>
+          <li {...bind(promiseHints.payment)}>
             <Check size={18} />
             Payments that are easy to follow
           </li>
@@ -120,8 +151,8 @@ function Vision({ slide }) {
 const moments = [
   [
     "A",
-    "First job",
-    "amber",
+    "First visit",
+    "warm",
     "Early activity",
     "A checklist with twelve items and no order.",
     "One next step at a time, and a call when a step stalls.",
@@ -129,7 +160,7 @@ const moments = [
   [
     "B",
     "First payment",
-    "rose",
+    "coral",
     "Payment trust",
     "The amount is different and nobody says why.",
     "Every line explained before the money leaves.",
@@ -137,19 +168,20 @@ const moments = [
   [
     "C",
     "Changing terms",
-    "ocean",
+    "teal",
     "Self-service",
     "A simple request waits behind the difficult ones.",
     "Simple changes show their effect and finish the same day.",
   ],
 ];
 function Journey({ slide }) {
-  const flag = { job: ["A", "amber"], paid: ["B", "rose"] };
+  const bind = useHint();
+  const flag = { visit: ["A", "warm"], paid: ["B", "coral"] };
   return (
     <Frame slide={slide} wide>
       <p className="persona">
         <i>M</i>
-        <b>Mateo, independent partner</b>
+        <b>Mateo, owner of a climbing gym</b>
         <span>
           Fictional example. The numbers follow {count(steps[0].reached)}{" "}
           synthetic new partners.
@@ -162,6 +194,7 @@ function Journey({ slide }) {
               key={step.id}
               className={flag[step.id] ? `is-${flag[step.id][1]}` : ""}
               style={{ "--reach": `${Math.round(46 + step.ofStart * 54)}%` }}
+              {...bind(journeyHint(step))}
             >
               <div>
                 <b>{step.name}</b>
@@ -185,7 +218,7 @@ function Journey({ slide }) {
         <aside className="dark">
           <h3>Where it breaks</h3>
           <p>
-            <b>Before the first job.</b> {percent(1 - steps[1].fromPrevious)}{" "}
+            <b>Before the first visit.</b> {percent(1 - steps[1].fromPrevious)}{" "}
             never start.
           </p>
           <p>
@@ -201,7 +234,11 @@ function Journey({ slide }) {
       </div>
       <div className="moments">
         {moments.map(([letter, name, tone, goal, today, next]) => (
-          <section key={letter} className={`moment moment--${tone}`}>
+          <section
+            key={letter}
+            className={`moment moment--${tone}`}
+            {...bind(momentHints[letter])}
+          >
             <header>
               <i>{letter}</i>
               <h3>{name}</h3>
@@ -230,10 +267,11 @@ function Journey({ slide }) {
 }
 
 function Diagnosis({ slide }) {
+  const bind = useHint();
   const rows = [
     [
       "A",
-      "amber",
+      "warm",
       "Early activity",
       `${percent(1 - steps[2].ofStart)} of new partners never reach a first payment they understand.`,
       "A new partner waits like everyone else, so nobody notices the silence.",
@@ -242,7 +280,7 @@ function Diagnosis({ slide }) {
     ],
     [
       "B",
-      "rose",
+      "coral",
       "Payment trust",
       `Statement questions take ${percent(topic("statement").hourShare)} of team hours, and ${percent(topic("statement").repeatRate)} come back.`,
       "The statement shows totals. The reason for each line lives in another system.",
@@ -251,7 +289,7 @@ function Diagnosis({ slide }) {
     ],
     [
       "C",
-      "ocean",
+      "teal",
       "Self-service",
       `A question about terms takes ${topic("terms").minutesPerCase.toFixed(0)} minutes, against ${topic("account").minutesPerCase.toFixed(0)} for account details.`,
       "Every request goes to a person, whatever the risk.",
@@ -261,7 +299,7 @@ function Diagnosis({ slide }) {
   ];
   return (
     <Frame slide={slide}>
-      <p className="strip strip--dark">
+      <p className="strip strip--dark" {...bind(noteHints.cause)}>
         <Route size={24} />
         <b>Likely cause</b>One route for everything. This single cause would
         explain the three symptoms below.
@@ -278,7 +316,11 @@ function Diagnosis({ slide }) {
         </thead>
         <tbody>
           {rows.map(([letter, tone, goal, seen, why, route, check]) => (
-            <tr key={letter} className={`row--${tone}`}>
+            <tr
+              key={letter}
+              className={`row--${tone}`}
+              {...bind(diagnosisHints[letter])}
+            >
               <td>
                 <i>{letter}</i>
               </td>
@@ -294,7 +336,7 @@ function Diagnosis({ slide }) {
         </tbody>
       </table>
       <div className="duo">
-        <section className="panel">
+        <section className="panel" {...bind(noteHints.cost)}>
           <h3>What this costs today</h3>
           <p className="figures">
             <span>
@@ -306,7 +348,7 @@ function Diagnosis({ slide }) {
             </span>
           </p>
         </section>
-        <section className="panel panel--amber">
+        <section className="panel panel--warm" {...bind(noteHints.wrong)}>
           <h3>What would prove this wrong</h3>
           <p>
             If repeat contacts stay the same after cases are sorted by risk, the
@@ -319,10 +361,11 @@ function Diagnosis({ slide }) {
 }
 
 function Paths({ slide }) {
+  const bind = useHint();
   const paths = [
     [
       MessageCircle,
-      "ocean",
+      "teal",
       "Direct answer",
       "The question is simple, the records are recent and nothing about money is in doubt.",
       "Rules select an approved answer. The partner confirms it helped.",
@@ -330,7 +373,7 @@ function Paths({ slide }) {
     ],
     [
       UserRound,
-      "amber",
+      "warm",
       "Guided answer",
       "The answer is clear, but it depends on this partner's history.",
       "The answer is drafted with its evidence. An operator confirms it.",
@@ -338,33 +381,37 @@ function Paths({ slide }) {
     ],
     [
       HeartHandshake,
-      "rose",
+      "coral",
       "A person with the full context",
       "Two records disagree, access is not clear, or the partner asks.",
       "A named owner gets the history, so the partner does not repeat it.",
-      "“I billed $310 and received $190.”",
+      "“I expected $310 and received $190.”",
     ],
   ];
   return (
     <Frame slide={slide}>
       <div className="balance">
-        <p>
+        <p {...bind(balanceHints.fast)}>
           <b>Too fast</b>Partners accept something they do not understand.
         </p>
-        <p className="balance-mid">
+        <p className="balance-mid" {...bind(balanceHints.middle)}>
           <ShieldCheck size={26} />
           <span>
             <b>Rules say what is allowed. History says what is wise.</b>Both are
             checked before any answer.
           </span>
         </p>
-        <p>
+        <p {...bind(balanceHints.slow)}>
           <b>Too slow</b>Everyone waits for a person, even for a date.
         </p>
       </div>
       <div className="paths">
         {paths.map(([Icon, tone, name, when, what, example], index) => (
-          <section key={name} className={`path path--${tone}`}>
+          <section
+            key={name}
+            className={`path path--${tone}`}
+            {...bind(pathHints[index])}
+          >
             <header>
               <i>{index + 1}</i>
               <Icon size={28} />
@@ -394,10 +441,11 @@ function Paths({ slide }) {
 }
 
 function Core({ slide }) {
+  const bind = useHint();
   const cards = [
     [
       "1",
-      "wine",
+      "deep",
       "First",
       "Statement guide",
       "Partners see why each amount changed.",
@@ -405,7 +453,7 @@ function Core({ slide }) {
     ],
     [
       "2",
-      "ocean",
+      "teal",
       "Second",
       "Term updates",
       "Partners change simple terms and see the effect first.",
@@ -413,16 +461,16 @@ function Core({ slide }) {
     ],
     [
       "3",
-      "amber",
+      "warm",
       "Third",
       "First eight weeks",
       "New partners get one next step at a time.",
-      "Fewer partners stopping before the first job.",
+      "Fewer partners stopping before the first visit.",
     ],
   ];
   return (
     <Frame slide={slide}>
-      <section className="core-box">
+      <section className="core-box" {...bind(coreHints.box)}>
         <Route size={42} />
         <div>
           <h3>Routing rules</h3>
@@ -438,11 +486,19 @@ function Core({ slide }) {
         </ul>
       </section>
       <svg className="core-lines" viewBox="0 0 1320 56" aria-hidden="true">
-        <path d="M660 0V28M210 56V28H1110V56M660 28V56" />
+        <path
+          className="draw"
+          pathLength="1"
+          d="M660 0V28H210V56M660 28H1110V56M660 28V56"
+        />
       </svg>
       <div className="core-cards">
         {cards.map(([n, tone, order, name, gets, proof]) => (
-          <section key={n} className={`core-card core-card--${tone}`}>
+          <section
+            key={n}
+            className={`core-card core-card--${tone}`}
+            {...bind(coreHints[n])}
+          >
             <p>{order}</p>
             <h3>{name}</h3>
             <dl>
@@ -468,6 +524,7 @@ function Core({ slide }) {
 }
 
 function Ranking({ slide }) {
+  const bind = useHint();
   const top = ranking[0].rice;
   return (
     <Frame slide={slide}>
@@ -491,6 +548,7 @@ function Ranking({ slide }) {
                 className={
                   item.rank === 1 ? "is-first" : item.rank > 3 ? "is-later" : ""
                 }
+                {...bind(rankHint(item))}
               >
                 <td>
                   <i>{item.rank}</i>
@@ -519,7 +577,7 @@ function Ranking({ slide }) {
           </tbody>
         </table>
         <aside>
-          <section className="panel">
+          <section className="panel" {...bind(rankTerms.score)}>
             <h3>How the score works</h3>
             <p className="formula">
               <span>reach × impact × confidence</span>
@@ -530,17 +588,17 @@ function Ranking({ slide }) {
               weeks.
             </p>
           </section>
-          <section className="panel panel--amber">
+          <section className="panel panel--warm" {...bind(rankTerms.tie)}>
             <h3>
               A near tie: {ranking[1].rice.toFixed(0)} and{" "}
               {ranking[2].rice.toFixed(0)}
             </h3>
             <p>
               Term updates go second because they reuse the routing rules as
-              they are. New partner work waits for interviews.
+              they are. New partner work waits for conversations with gyms.
             </p>
           </section>
-          <section className="panel panel--rose">
+          <section className="panel panel--coral" {...bind(rankTerms.later)}>
             <h3>Not this year</h3>
             <p>
               An open chat assistant, automatic payment changes and a health
@@ -553,8 +611,26 @@ function Ranking({ slide }) {
   );
 }
 
+const cycle = ["recurring", "routine", "new"].map((id) =>
+  profiles.find((item) => item.id === id),
+);
 function Feature({ slide }) {
-  const partner = profiles[1];
+  const bind = useHint();
+  const live = useLive();
+  const [at, setAt] = useState(0);
+  const [touched, setTouched] = useState(false);
+  // The three situations follow each other until someone chooses one.
+  useEffect(() => {
+    if (
+      !live ||
+      touched ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return undefined;
+    const timer = setTimeout(() => setAt((at + 1) % cycle.length), 4200);
+    return () => clearTimeout(timer);
+  }, [live, touched, at]);
+  const partner = cycle[at];
   const health = healthScore(partner);
   const used = {
     open: partner.openShare,
@@ -572,7 +648,7 @@ function Feature({ slide }) {
       <div className="feature">
         <section className="feature-col">
           <header>
-            <i className="is-ocean">
+            <i className="is-teal">
               <FileText size={20} />
             </i>
             <h3>
@@ -580,18 +656,21 @@ function Feature({ slide }) {
             </h3>
           </header>
           <ul>
-            <li>
+            <li {...bind(featureHints.changed)}>
               <b>What changed</b>Each line with its reason
             </li>
-            <li>
+            <li {...bind(featureHints.next)}>
               <b>What happens next</b>A date and a name
             </li>
-            <li>
+            <li {...bind(featureHints.person)}>
               <b>Ask for a person</b>Always on the page
             </li>
           </ul>
         </section>
-        <section className="feature-mid">
+        <section
+          className="feature-mid"
+          onPointerEnter={() => setTouched(true)}
+        >
           <header>
             <h3>
               Partner health
@@ -599,13 +678,17 @@ function Feature({ slide }) {
                 {partner.completeCases} complete cases, records up to date
               </small>
             </h3>
-            <span className="chip chip--gold">{health.label}</span>
+            <span className="chip chip--sun">{health.label}</span>
           </header>
           <div>
-            <HealthGauge score={health.score} label={health.label} />
+            <HealthGauge
+              score={health.score}
+              label={health.label}
+              hint={healthHint(partner)}
+            />
             <dl>
               {healthParts.map((part) => (
-                <div key={part.id}>
+                <div key={part.id} {...bind(featureHints[part.id])}>
                   <dt>
                     {part.name}
                     <small>weight {part.weight * 100}</small>
@@ -621,13 +704,34 @@ function Feature({ slide }) {
             </dl>
           </div>
           <footer>
-            80 or more reads as steady, 60 to 79 as watch, below 60 as needs
-            care. Below 10 complete cases there is no score at all.
+            <span>
+              80 or more is steady, 60 to 79 is watch, below 60 needs care.
+              Below 10 complete cases there is no score.
+            </span>
+            <p
+              className="health-tabs"
+              role="group"
+              aria-label="Example partner"
+            >
+              {cycle.map((item, index) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  aria-pressed={index === at}
+                  onClick={() => {
+                    setTouched(true);
+                    setAt(index);
+                  }}
+                >
+                  {item.name}
+                </button>
+              ))}
+            </p>
           </footer>
         </section>
         <section className="feature-col">
           <header>
-            <i className="is-rose">
+            <i className="is-coral">
               <Eye size={20} />
             </i>
             <h3>
@@ -635,13 +739,13 @@ function Feature({ slide }) {
             </h3>
           </header>
           <ul>
-            <li>
+            <li {...bind(featureHints.route)}>
               <b>Suggested route</b>With the reason in one line
             </li>
-            <li>
+            <li {...bind(featureHints.policy)}>
               <b>Policy and version</b>The exact text used
             </li>
-            <li>
+            <li {...bind(featureHints.earlier)}>
               <b>Earlier contacts</b>So nobody repeats the story
             </li>
           </ul>
@@ -655,7 +759,7 @@ function Feature({ slide }) {
             changes a price or delays a payment.
           </span>
         </p>
-        <p className="strip strip--rose">
+        <p className="strip strip--coral">
           <Wallet size={22} />
           <span>
             <b>Money comes before the score.</b> A payment difference goes to a
@@ -668,10 +772,11 @@ function Feature({ slide }) {
 }
 
 function Releases({ slide }) {
+  const bind = useHint();
   const list = [
     [
       "Before release 1",
-      "ocean",
+      "teal",
       "Run beside the team",
       "The rules suggest a route in the background. Nobody acts on it.",
       [
@@ -682,7 +787,7 @@ function Releases({ slide }) {
     ],
     [
       "Release 1",
-      "wine",
+      "deep",
       "Draft, then confirm",
       "The guide drafts the answer. A person confirms every one.",
       [
@@ -693,7 +798,7 @@ function Releases({ slide }) {
     ],
     [
       "Release 2",
-      "wine",
+      "deep",
       "Answer the simple ones",
       "Rules answer simple questions directly, in limited groups.",
       ["Result holds for 30 days", "A person answers in under 8 hours"],
@@ -701,7 +806,7 @@ function Releases({ slide }) {
     ],
     [
       "Only if it wins",
-      "amber",
+      "warm",
       "Test a prediction",
       "A model predicts who needs help. It runs in the background first.",
       [
@@ -715,7 +820,11 @@ function Releases({ slide }) {
     <Frame slide={slide}>
       <ol className="releases">
         {list.map(([when, tone, name, text, gate, who], index) => (
-          <li key={when} className={`release release--${tone}`}>
+          <li
+            key={when}
+            className={`release release--${tone}`}
+            {...bind(releaseHints[index])}
+          >
             <section>
               <p>{when}</p>
               <h3>{name}</h3>
@@ -737,21 +846,21 @@ function Releases({ slide }) {
         ))}
       </ol>
       <div className="trio">
-        <section className="panel">
+        <section className="panel" {...bind(noteHints.rules)}>
           <h3>If the rules win</h3>
           <p>
             The rules stay and the model does not launch. Simple is a good
             result.
           </p>
         </section>
-        <section className="panel">
+        <section className="panel" {...bind(noteHints.records)}>
           <h3>What every case records</h3>
           <p>
             Route, reason, evidence, policy version, owner and the verified
             result.
           </p>
         </section>
-        <section className="panel panel--rose">
+        <section className="panel panel--coral" {...bind(noteHints.stop)}>
           <h3>What stops a release</h3>
           <p>
             One wrong payment explanation, one access error, or a longer wait
@@ -764,6 +873,7 @@ function Releases({ slide }) {
 }
 
 function Plan({ slide }) {
+  const bind = useHint();
   const gates = [
     [
       "After sprint 2",
@@ -790,8 +900,8 @@ function Plan({ slide }) {
     <Frame slide={slide}>
       <PlanBars />
       <ol className="gates">
-        {gates.map(([when, question, owner]) => (
-          <li key={when}>
+        {gates.map(([when, question, owner], index) => (
+          <li key={when} {...bind(gateHint(index))}>
             <p>{when}</p>
             <b>{question}</b>
             <small>{owner} decide</small>
@@ -799,14 +909,14 @@ function Plan({ slide }) {
         ))}
       </ol>
       <div className="trio trio--plan">
-        <section className="panel">
+        <section className="panel" {...bind(planNotes.team)}>
           <h3>The team</h3>
           <p>
             One product manager, one designer, three engineers and one data
             analyst. Two-week sprints. Support experts give half a day a week.
           </p>
         </section>
-        <section className="panel panel--amber">
+        <section className="panel panel--warm" {...bind(cutHint)}>
           <h3>If capacity drops, this goes first</h3>
           <ol>
             <li>The pilot covers one city, not three</li>
@@ -814,7 +924,7 @@ function Plan({ slide }) {
             <li>The prediction test waits</li>
           </ol>
         </section>
-        <section className="panel panel--ocean">
+        <section className="panel panel--teal" {...bind(planNotes.now)}>
           <h3>Can start now, without engineers</h3>
           <ul>
             <li>Rewrite the statement help page</li>
@@ -828,6 +938,7 @@ function Plan({ slide }) {
 }
 
 function Measures({ slide }) {
+  const bind = useHint();
   const goals = [
     [
       "Repeat contacts",
@@ -835,7 +946,7 @@ function Measures({ slide }) {
       "24%",
       "Statement questions that come back within 30 days",
       "Monthly",
-      "rose",
+      "coral",
     ],
     [
       "Verified results",
@@ -843,15 +954,15 @@ function Measures({ slide }) {
       "80%",
       "Statement cases the partner confirms as solved",
       "Monthly",
-      "ocean",
+      "teal",
     ],
     [
       "Active at week 12",
       `${percent(steps[3].ofStart)}`,
       "57%",
-      "New partners with a job every week",
+      "New partners with visits every week",
       "By joining month",
-      "amber",
+      "warm",
     ],
     [
       "Minutes per case",
@@ -859,14 +970,18 @@ function Measures({ slide }) {
       "27",
       "Team time, repeats included",
       "Every two weeks",
-      "wine",
+      "deep",
     ],
   ];
   return (
     <Frame slide={slide} wide>
       <div className="goals">
         {goals.map(([name, now, target, text, when, tone]) => (
-          <section key={name} className={`goal goal--${tone}`}>
+          <section
+            key={name}
+            className={`goal goal--${tone}`}
+            {...bind(goalHints[name])}
+          >
             <h3>{name}</h3>
             <p className="goal-move">
               <span>{now}</span>
@@ -887,36 +1002,36 @@ function Measures({ slide }) {
         <section className="panel">
           <h3>Warnings that show up early</h3>
           <ul className="two-col">
-            <li>
+            <li {...bind(measureHints.wait)}>
               <Clock size={18} />
               Longer wait for a person
             </li>
-            <li>
+            <li {...bind(measureHints.channel)}>
               <History size={18} />
               The same question on another channel
             </li>
-            <li>
+            <li {...bind(measureHints.dispute)}>
               <Wallet size={18} />
               More disputes after an explanation
             </li>
-            <li>
+            <li {...bind(measureHints.leave)}>
               <UserRound size={18} />
               Partners who open the guide and leave
             </li>
           </ul>
         </section>
-        <section className="panel panel--rose">
+        <section className="panel panel--coral">
           <h3>What happens next</h3>
           <dl className="responses">
-            <div>
+            <div {...bind(measureHints.stop)}>
               <dt>Stop</dt>
               <dd>One wrong payment or access error</dd>
             </div>
-            <div>
+            <div {...bind(measureHints.pause)}>
               <dt>Pause</dt>
               <dd>A warning lasts two weeks in one group</dd>
             </div>
-            <div>
+            <div {...bind(measureHints.expand)}>
               <dt>Expand</dt>
               <dd>Goals and warnings are fine in every group</dd>
             </div>
@@ -935,6 +1050,7 @@ export const analystTools = [
   ["rank_features", "The ranking and its inputs"],
 ];
 export function AnalystMap() {
+  const bind = useHint();
   const lanes = [
     [
       "is-public",
@@ -965,7 +1081,11 @@ export function AnalystMap() {
     <div className="lanes">
       <div className="lane-list">
         {lanes.map(([tone, Icon, where, name, items, limit]) => (
-          <section key={name} className={`lane ${tone}`}>
+          <section
+            key={name}
+            className={`lane ${tone}`}
+            {...bind(laneHints[tone])}
+          >
             <header>
               <Icon size={26} />
               <h3>
@@ -992,7 +1112,7 @@ export function AnalystMap() {
         </header>
         <ul>
           {analystTools.map(([name, text]) => (
-            <li key={name}>
+            <li key={name} {...bind(toolHints[name])}>
               <code>{name}</code>
               <span>{text}</span>
             </li>
@@ -1001,7 +1121,7 @@ export function AnalystMap() {
       </section>
       <ArrowRight className="lane-arrow" size={32} />
       <div className="lane-out">
-        <section className="panel panel--ocean">
+        <section className="panel panel--teal" {...bind(laneHints.shows)}>
           <h3>Every answer shows</h3>
           <ul>
             <li>
@@ -1018,7 +1138,7 @@ export function AnalystMap() {
             </li>
           </ul>
         </section>
-        <section className="panel panel--rose">
+        <section className="panel panel--coral" {...bind(laneHints.cannot)}>
           <h3>It cannot</h3>
           <ul>
             <li>
@@ -1050,11 +1170,23 @@ const AiAnalyst = ({ slide }) => (
 );
 
 function Decision({ slide }) {
+  const bind = useHint();
+  const [shown, setShown] = useState(null);
   const runs = Object.entries(programScenarios).map(([id, scenario]) => ({
     id,
     ...scenario,
     result: programEconomics(scenario.inputs),
   }));
+  const rowProps = (run) => {
+    const props = bind(scenarioHint(run), () => setShown(run.id));
+    return {
+      ...props,
+      onPointerLeave: () => {
+        setShown(null);
+        props.onPointerLeave?.();
+      },
+    };
+  };
   return (
     <Frame slide={slide} wide>
       <div className="decision">
@@ -1062,7 +1194,7 @@ function Decision({ slide }) {
           <h3>
             Cumulative result over 36 months<small>first feature only</small>
           </h3>
-          <CumulativeChart height={456} />
+          <CumulativeChart height={456} shown={shown} onShow={setShown} />
         </section>
         <section className="decision-side">
           <table className="mini">
@@ -1079,7 +1211,8 @@ function Decision({ slide }) {
               {runs.map((run) => (
                 <tr
                   key={run.id}
-                  className={run.id === "base" ? "is-first" : ""}
+                  className={`${run.id === "base" ? "is-first" : ""} ${shown === run.id ? "is-shown" : ""}`}
+                  {...rowProps(run)}
                 >
                   <td>
                     <i className={`dot dot--${run.id}`} />
@@ -1099,14 +1232,16 @@ function Decision({ slide }) {
               ))}
             </tbody>
           </table>
-          <section className="panel panel--ocean">
+          <section className="panel panel--teal">
             <h3>Where the base value comes from</h3>
-            <p className="value-bar" aria-hidden="true">
+            <p className="value-bar">
               <span
                 style={{ width: `${(base.timeValue / base.benefit) * 100}%` }}
+                {...bind(valueHint.time)}
               />
               <span
                 style={{ width: `${(base.keptValue / base.benefit) * 100}%` }}
+                {...bind(valueHint.kept)}
               />
             </p>
             <p className="value-key">
@@ -1139,13 +1274,13 @@ function Decision({ slide }) {
           <p>Fund discovery and release 1, nothing else yet.</p>
         </div>
         <ol>
-          <li>
+          <li {...bind(askHints[0])}>
             <b>Two sprints</b>to confirm how many questions are simple
           </li>
-          <li>
+          <li {...bind(askHints[1])}>
             <b>Four sprints</b>for drafted answers that a person confirms
           </li>
-          <li>
+          <li {...bind(askHints[2])}>
             <b>One decision</b>after sprint 6, with the comparison group in hand
           </li>
         </ol>

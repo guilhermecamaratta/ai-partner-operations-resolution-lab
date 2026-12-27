@@ -24,8 +24,12 @@ import {
   useHashRoute,
   useSlideControls,
   useStageWidth,
+  PointerTip,
+  ZoomButton,
 } from "./ui/stage.jsx";
 import { Mark } from "./ui/charts.jsx";
+import { AboutBody, ContextStrip, about } from "./ui/about.jsx";
+import { HintProvider } from "./ui/hint.jsx";
 import { Slide } from "./deck/Slides.jsx";
 import { minutesLabel, slides, sources, totalMinutes } from "./deck/slides.js";
 import Explore from "./pages/Explore.jsx";
@@ -75,6 +79,7 @@ export const Sources = ({ ids }) => (
 function Present({ index, navigate }) {
   const slide = slides[index];
   const [panel, setPanel] = useState("");
+  const [zoomed, setZoomed] = useState(false);
   const slot = useRef(null);
   const stage = useRef(null);
   const [fullscreen, toggleFullscreen] = useFullscreen(stage);
@@ -93,8 +98,7 @@ function Present({ index, navigate }) {
   return (
     <main className="present">
       <div className="topline">
-        <span>{slide.group}</span>
-        <p>{slide.title}</p>
+        <ContextStrip onOpen={() => setPanel("about")} />
         <button type="button" onClick={() => setPanel("index")}>
           <List size={17} />
           Slide index
@@ -102,7 +106,8 @@ function Present({ index, navigate }) {
       </div>
       <div className="stage-slot" ref={slot}>
         <div
-          className={`stage ${fullscreen ? "is-fullscreen" : ""}`}
+          className={`stage ${fullscreen ? "is-fullscreen" : ""} ${zoomed ? "is-zoomed" : ""}`}
+          data-scroll={zoomed ? "" : undefined}
           ref={stage}
           {...controls}
           style={!fullscreen && width ? { width } : undefined}
@@ -143,6 +148,7 @@ function Present({ index, navigate }) {
             </button>
           </div>
         </div>
+        <ZoomButton zoomed={zoomed} onToggle={() => setZoomed(!zoomed)} />
       </div>
       <section className="reading" aria-label="Slide text">
         <h1>{slide.title}</h1>
@@ -184,8 +190,17 @@ function Present({ index, navigate }) {
         </button>
       </footer>
       <p className="hint-keys">
-        Use the arrow keys, or scroll over the slide, to move one step.
+        <PointerTip />. Use the arrow keys to move between slides.
       </p>
+      {panel === "about" && (
+        <Drawer
+          title={config.shortName}
+          kicker={about.segment}
+          onClose={() => setPanel("")}
+        >
+          <AboutBody />
+        </Drawer>
+      )}
       {panel === "index" && (
         <Drawer
           title="Slide index"
@@ -280,55 +295,62 @@ export default function App() {
     appendix: Appendix,
   }[route.mode];
   return (
-    <div className={`app app--${route.mode}`}>
-      <header className="topbar">
-        <button
-          type="button"
-          className="brand"
-          onClick={() => navigate("present")}
-          aria-label="Go to the first slide"
-        >
-          <Mark />
-          <span>
-            <strong>{config.shortName}</strong>
-            <small>Personal product study</small>
-          </span>
-        </button>
-        <nav aria-label="Main navigation" ref={row}>
-          {modes.map(([id, label, Icon]) => (
-            <button
-              type="button"
-              key={id}
-              className={route.mode === id ? "is-active" : ""}
-              aria-current={route.mode === id ? "page" : undefined}
-              onClick={() => navigate(id)}
-            >
-              <Icon size={17} />
-              <span>{label}</span>
-            </button>
-          ))}
-        </nav>
-        <a href={pdfUrl} target="_blank" rel="noreferrer" className="pdf-link">
-          <FileDown size={17} />
-          <span>PDF</span>
-        </a>
-      </header>
-      {route.mode === "present" ? (
-        <Present index={route.index} navigate={navigate} />
-      ) : (
-        <Page navigate={navigate} detail={route.detail} />
-      )}
-      {route.mode !== "present" && (
-        <footer className="page-foot">
-          <span>
-            Product, design, frontend and backend by Guilherme Camaratta
-          </span>
-          <span>
-            Independent educational study. Synthetic data, no affiliation with
-            any company.
-          </span>
-        </footer>
-      )}
-    </div>
+    <HintProvider>
+      <div className={`app app--${route.mode}`}>
+        <header className="topbar">
+          <button
+            type="button"
+            className="brand"
+            onClick={() => navigate("present")}
+            aria-label="Go to the first slide"
+          >
+            <Mark />
+            <span>
+              <strong>{config.shortName}</strong>
+              <small>{about.brandLine}</small>
+            </span>
+          </button>
+          <nav aria-label="Main navigation" ref={row}>
+            {modes.map(([id, label, Icon]) => (
+              <button
+                type="button"
+                key={id}
+                className={route.mode === id ? "is-active" : ""}
+                aria-current={route.mode === id ? "page" : undefined}
+                onClick={() => navigate(id)}
+              >
+                <Icon size={17} />
+                <span>{label}</span>
+              </button>
+            ))}
+          </nav>
+          <a
+            href={pdfUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="pdf-link"
+          >
+            <FileDown size={17} />
+            <span>PDF</span>
+          </a>
+        </header>
+        {route.mode === "present" ? (
+          <Present index={route.index} navigate={navigate} />
+        ) : (
+          <Page navigate={navigate} detail={route.detail} />
+        )}
+        {route.mode !== "present" && (
+          <footer className="page-foot">
+            <span>
+              Product, design, frontend and backend by Guilherme Camaratta
+            </span>
+            <span>
+              Independent educational study. Synthetic data, no affiliation with
+              any company.
+            </span>
+          </footer>
+        )}
+      </div>
+    </HintProvider>
   );
 }

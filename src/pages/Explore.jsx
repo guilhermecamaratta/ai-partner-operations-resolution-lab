@@ -26,16 +26,11 @@ export default function Explore({ navigate }) {
           .filter((slide) => slide.group === group)
           .map((slide) => (
             <article key={slide.slug} className="card">
-              <button
-                type="button"
-                className="explore-stage"
-                aria-label={`Present slide ${slide.number}`}
-                onClick={() => navigate(`present/${slide.slug}`)}
-              >
+              <div className="explore-stage">
                 <SlideFit>
                   <Slide slide={slide} />
                 </SlideFit>
-              </button>
+              </div>
               <div className="explore-copy">
                 <small>
                   Slide {slide.number} of {slides.length},{" "}

@@ -82,7 +82,7 @@ const entries = [
   [
     "Data",
     "Cases by partner type",
-    "Independent, team and network",
+    "Single location, local group, network",
     () => (
       <Table
         head={[

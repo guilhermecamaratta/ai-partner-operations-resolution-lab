@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
+import { mark, useHint } from "./hint.jsx";
+import { monthHint, orbitHints, sprintHint } from "../deck/hints.js";
 import {
   DISCOUNT,
   HEALTH_WEIGHTS,
@@ -30,12 +32,14 @@ const arc = (cx, cy, radius, from, to) => {
 };
 
 export function Orbit() {
+  const bind = useHint();
   const nodes = [
-    ["Partners", 0, 0],
-    ["Customers", 72, 0],
-    ["Support team", 142, 0],
-    ["Payments team", 218, 0],
-    ["Account managers", 288, 0],
+    ["Gyms and studios", 0],
+    ["Employees", 62],
+    ["Companies and HR", 118],
+    ["Account managers", 180],
+    ["Payments team", 242],
+    ["Partner support", 298],
   ];
   const inner = [
     ["Rules", 36],
@@ -46,13 +50,17 @@ export function Orbit() {
     <svg
       className="orbit"
       viewBox="0 0 640 640"
-      role="img"
-      aria-label="Rules, records and people sit around one routing core. Partners, customers and three teams connect to it."
+      role="group"
+      aria-label="Rules, records and people sit around one routing core. Gyms and studios, employees, companies and three teams connect to it."
     >
       <circle cx="320" cy="320" r="236" className="ring" />
       <circle cx="320" cy="320" r="136" className="ring ring--inner" />
-      <path d={arc(320, 320, 236, 8, 62)} className="ring-live" />
-      <path d={arc(320, 320, 236, 296, 352)} className="ring-live" />
+      <g className="orbit-spin">
+        <circle cx="320" cy="320" r="236" className="spin-box" />
+        <path d={arc(320, 320, 236, 8, 62)} className="ring-live" />
+        <path d={arc(320, 320, 236, 188, 242)} className="ring-live" />
+      </g>
+      <circle cx="320" cy="320" r="74" className="core-pulse" />
       <circle cx="320" cy="320" r="74" className="core" />
       <g transform="translate(276 276) scale(2.2)" className="core-mark">
         <path d="M8 20h9M17 20c6 0 6-11 14-11M17 20h14M17 20c6 0 6 11 14 11" />
@@ -68,6 +76,7 @@ export function Orbit() {
             key={name}
             transform={`translate(${x} ${y})`}
             className="orbit-inner"
+            {...mark(bind, orbitHints[name])}
           >
             <rect x="-52" y="-20" width="104" height="40" rx="20" />
             <text textAnchor="middle" y="6">
@@ -83,7 +92,8 @@ export function Orbit() {
           <g
             key={name}
             transform={`translate(${x} ${y})`}
-            className="orbit-node"
+            className={`orbit-node ${at < 180 ? "is-side" : ""}`}
+            {...mark(bind, orbitHints[name])}
           >
             <rect x={-w / 2} y="-23" width={w} height="46" rx="23" />
             <text textAnchor="middle" y="6">
@@ -96,14 +106,15 @@ export function Orbit() {
   );
 }
 
-export function HealthGauge({ score, label }) {
-  const at = score === null ? null : -110 + (score / 100) * 220;
-  const [nx, ny] = at === null ? [0, 0] : point(150, 150, 92, at);
+export function HealthGauge({ score, label, hint }) {
+  const bind = useHint();
+  const at = score === null ? -110 : -110 + (score / 100) * 220;
   return (
     <svg
-      className="gauge"
+      className={`gauge ${score === null ? "is-withheld" : ""}`}
+      {...bind(hint)}
       viewBox="0 0 300 220"
-      role="img"
+      role="group"
       aria-label={
         score === null
           ? "Health signal withheld"
@@ -113,12 +124,16 @@ export function HealthGauge({ score, label }) {
       <path d={arc(150, 150, 118, -110, 21)} className="gauge-low" />
       <path d={arc(150, 150, 118, 23, 65)} className="gauge-mid" />
       <path d={arc(150, 150, 118, 67, 110)} className="gauge-high" />
-      {at !== null && (
-        <>
-          <line x1="150" y1="150" x2={nx} y2={ny} className="needle" />
-          <circle cx="150" cy="150" r="8" className="needle-base" />
-        </>
-      )}
+      <g
+        className="needle-turn"
+        style={{
+          transform: `rotate(${at}deg)`,
+          transformOrigin: "150px 150px",
+        }}
+      >
+        <line x1="150" y1="150" x2="150" y2="58" className="needle" />
+      </g>
+      <circle cx="150" cy="150" r="8" className="needle-base" />
       <text x="150" y="196" textAnchor="middle" className="gauge-score">
         {score ?? "Withheld"}
       </text>
@@ -131,7 +146,16 @@ export const healthParts = [
   ["late", "Closed late"],
 ].map(([id, name]) => ({ id, name, weight: HEALTH_WEIGHTS[id] }));
 
-export function CumulativeChart({ inputs = {}, single = false, height = 330 }) {
+export function CumulativeChart({
+  inputs = {},
+  single = false,
+  height = 330,
+  shown = null,
+  onShow,
+  compact = false,
+}) {
+  const bind = useHint();
+  const [month, setMonth] = useState(null);
   const runs = Object.entries(programScenarios)
     .filter(([id]) => !single || id === "base")
     .map(([id, scenario]) => ({
@@ -150,7 +174,8 @@ export function CumulativeChart({ inputs = {}, single = false, height = 330 }) {
     ) ?? 2500000;
   const low = Math.floor(Math.min(...values, 0) / step) * step;
   const high = Math.max(step, Math.ceil(Math.max(...values, 0) / step) * step);
-  const x = (month) => 66 + ((month - 1) / 35) * 480;
+  const end = compact ? 268 : 546;
+  const x = (month) => 66 + ((month - 1) / 35) * (end - 66);
   const y = (value) =>
     height - 36 - ((value - low) / (high - low)) * (height - 56);
   const ticks = [];
@@ -158,17 +183,18 @@ export function CumulativeChart({ inputs = {}, single = false, height = 330 }) {
   return (
     <svg
       className="cumulative"
-      viewBox={`0 0 700 ${height}`}
-      role="img"
+      viewBox={`0 0 ${end + 154} ${height}`}
+      role="group"
       aria-label={runs
         .map((run) => `${run.name}: ${money(run.result.net)} after 36 months`)
         .join(". ")}
+      onPointerLeave={() => setMonth(null)}
     >
       {ticks.map((tick) => (
         <g key={tick}>
           <line
             x1="66"
-            x2="546"
+            x2={end}
             y1={y(tick)}
             y2={y(tick)}
             className={tick === 0 ? "zero" : "grid"}
@@ -178,7 +204,7 @@ export function CumulativeChart({ inputs = {}, single = false, height = 330 }) {
           </text>
         </g>
       ))}
-      {[1, 6, 12, 18, 24, 30, 36].map((month) => (
+      {(compact ? [1, 12, 24, 36] : [1, 6, 12, 18, 24, 30, 36]).map((month) => (
         <text
           key={month}
           x={x(month)}
@@ -190,8 +216,13 @@ export function CumulativeChart({ inputs = {}, single = false, height = 330 }) {
         </text>
       ))}
       {runs.map((run) => (
-        <g key={run.id} className={`run run--${run.id}`}>
+        <g
+          key={run.id}
+          className={`run run--${run.id} ${shown && shown !== run.id ? "is-muted" : ""}`}
+        >
           <polyline
+            pathLength="1"
+            className="draw"
             points={run.result.months
               .map((month) => `${x(month.month)},${y(month.cumulative)}`)
               .join(" ")}
@@ -225,16 +256,56 @@ export function CumulativeChart({ inputs = {}, single = false, height = 330 }) {
             </text>
           </g>
         ))}
+      {month && (
+        <g className="month-cursor">
+          <line x1={x(month)} x2={x(month)} y1="14" y2={height - 36} />
+          {runs.map((run) => (
+            <circle
+              key={run.id}
+              cx={x(month)}
+              cy={y(run.result.months[month - 1].cumulative)}
+              r="6"
+              className={`at--${run.id}`}
+            />
+          ))}
+        </g>
+      )}
+      {runs[0].result.months.map(({ month: item }) => (
+        <rect
+          key={item}
+          x={x(item) - (end - 66) / 70}
+          y="10"
+          width={(end - 66) / 35}
+          height={height - 46}
+          className="hit"
+          {...bind(monthHint(item, runs), () => setMonth(item))}
+          tabIndex={undefined}
+        />
+      ))}
+      {onShow &&
+        runs.map((run) => (
+          <rect
+            key={run.id}
+            x={x(36) + 8}
+            y={y(run.result.net) - 18}
+            width="128"
+            height="42"
+            className="hit"
+            onPointerEnter={() => onShow(run.id)}
+            onPointerLeave={() => onShow(null)}
+          />
+        ))}
     </svg>
   );
 }
 export const discountText = `${Math.round(DISCOUNT * 100)}%`;
 
 export function PlanBars() {
+  const bind = useHint();
   return (
     <div
       className="plan-bars"
-      role="img"
+      role="group"
       aria-label={plan
         .map((item) => `${item.name}, sprints ${item.from} to ${item.to}`)
         .join(". ")}
@@ -244,6 +315,7 @@ export function PlanBars() {
           key={item.id}
           className={`plan-bar plan-bar--${item.tone} ${item.from === item.to ? "is-narrow" : ""}`}
           style={{ gridColumn: `${item.from} / ${item.to + 1}` }}
+          {...bind(sprintHint(item))}
         >
           <small>
             {item.from === item.to ? item.from : `${item.from} to ${item.to}`}

@@ -1,5 +1,7 @@
 # AI Partner Operations Resolution Lab
 
+**Corporate wellness marketplace.** How can gyms and studios get faster answers, so they stay and grow on the platform?
+
 **[Open the live app](https://guilhermecamaratta.github.io/ai-partner-operations-resolution-lab/)** | **[Download the presentation (PDF)](https://github.com/guilhermecamaratta/ai-partner-operations-resolution-lab/raw/refs/heads/main/docs/presentation.pdf)** | [Screenshots](#screenshots) | [AI analyst](#the-ai-analyst) | [Run locally](#run-locally)
 
 ![The first slide of the presentation](docs/screenshots/presentation.jpg)
@@ -8,28 +10,50 @@ A personal product study by **Guilherme Camaratta**. It takes one business probl
 
 > **Educational study.** All data is synthetic. All companies, people and situations are fictional. There is no link to any real organization, and no commercial result is claimed.
 
-## The question
+## About the project
 
-A marketplace answers every partner question in the same way. Simple questions wait behind serious ones, and new partners leave early. How can partners get faster answers without losing access to a person?
+**The company.** A fictional marketplace with three sides. Companies pay for a wellness benefit, their employees choose where to exercise, and gyms, studios and wellness spaces receive the visits and are paid for them.
 
-**The recommendation:** Start with a guide that explains payment statements. Rules choose the route, a person confirms every answer in the first release, and each later release needs evidence from the one before.
+| Who takes part                        | Role                                                         |
+| ------------------------------------- | ------------------------------------------------------------ |
+| **Companies and HR**                  | Offer the wellness benefit to their teams                    |
+| **Employees**                         | Choose a gym or a class and check in                         |
+| **Gyms, studios and wellness spaces** | The partners in this study. They receive visits and payments |
+| **Partner support**                   | Answers the partners' questions                              |
+
+**The problem.** Every partner question follows the same route. Simple questions about payments and prices wait behind serious ones, and many new gyms and studios leave in the first weeks.
+
+**What the study does.** It shows where new partners stop, ranks five features and designs the first one: a guide that explains each payment statement, with a person always one step away.
+
+**The question.** A corporate wellness marketplace answers every question from gyms and studios in the same way. Simple questions wait behind serious ones, and new gyms leave early. How can they get faster answers without losing access to a person?
+
+**The recommendation.** Start with a guide that explains to each gym or studio how its payment was calculated. Rules choose the route, a person confirms every answer in the first release, and each later release needs evidence from the one before.
+
+Words used in the study:
+
+- **Partner:** A gym, a studio or another wellness space on the platform.
+- **Check-in:** An employee's visit, confirmed by the partner.
+- **Payment statement:** The list of visits and fees behind each payment.
+- **Repeat contact:** The partner asks again about the same topic.
 
 ## What is in the app
 
-The app is open to everyone. No login, password or key is needed.
+The app is open to everyone. No login, password or key is needed. It works on a computer and on a phone.
 
 - **Present:** 12 slides with a floating page control, notes, sources and an index.
 - **Explore:** the story by section.
 - **Decision lab:** program value, support capacity and a pilot gate, plus a searchable glossary.
-- **Feature prototype:** five situations seen by the partner and by the operator at the same time.
+- **Feature prototype:** five situations seen by a gym owner and by the support team at the same time.
 - **AI analyst:** questions answered with the study's own calculations.
 - **Appendix:** twelve cards with data, rules and assumptions.
+
+Point at a bar, a row, a card or a step to open a detail card with the numbers and the calculation behind it. The same cards open with the Tab key, or with a tap on a phone.
 
 ## Screenshots
 
 ### The partner journey
 
-Where new partners stop, and the three moments that matter.
+Where new gyms and studios stop, and the three moments that matter.
 
 ![The partner journey](docs/screenshots/diagnosis.jpg)
 
@@ -47,7 +71,7 @@ Move an assumption and see return, payback and the lowest point.
 
 ### Feature prototype
 
-The partner on the left, the operator on the right, the same case in both.
+The gym owner on the left, the support team on the right, the same case in both.
 
 ![Feature prototype](docs/screenshots/workflow.jpg)
 
@@ -104,7 +128,7 @@ flowchart LR
 
 ## Main assumptions
 
-- 940 fictional partners, 26 weeks, 5,122 generated cases and 620 new partners
+- 940 fictional gyms and studios, 26 weeks, 5,122 generated cases and 620 new partners
 - 6,400 partners in the program model, with 2.6 simple statement questions each per year
 - $36 per team hour, $130,000 to build and $3,400 a month to run
 - 52% of simple questions solved, 78% of partners reached and 1.6 points more partners staying in the base case

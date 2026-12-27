@@ -47,14 +47,14 @@ const intents = [
     topic: "Partner journey",
     match: [
       /journey|funnel|step|lose|lost|leave|churn/i,
-      /new partner|join|first job|first payment|week/i,
+      /new partner|join|first visit|check-in|first payment|week/i,
       /where|why|when/i,
     ],
     plan: () => [{ name: "get_partner_journey" }],
     explain(r) {
       const drops = r.steps.slice(1).sort((a, b) => b.lost - a.lost);
       const last = r.steps.at(-1);
-      return `Of ${count(r.steps[0].partners)} new partners, ${count(last.partners)} reach steady work (${percent(last.shareOfAll)}). The largest losses are at "${drops[0].step}" (${drops[0].lost} partners) and "${drops[1].step}" (${drops[1].lost} partners). The data shows where partners stop. It does not show why, so interviews come before any build.`;
+      return `Of ${count(r.steps[0].partners)} new partners, ${count(last.partners)} reach steady visits (${percent(last.shareOfAll)}). The largest losses are at "${drops[0].step}" (${drops[0].lost} partners) and "${drops[1].step}" (${drops[1].lost} partners). The data shows where partners stop. It does not show why, so interviews come before any build.`;
     },
   },
   {

@@ -1,4 +1,4 @@
-// Synthetic support cases for a fictional home-services marketplace, from a fixed seed.
+// Synthetic support cases for a fictional corporate wellness marketplace, from a fixed seed.
 // No partner, customer, company or support record here is real or adapted from a real one.
 export const WEEKS = 26;
 export const PARTNERS = 940;
@@ -17,8 +17,8 @@ export const topics = [
   },
   {
     id: "terms",
-    name: "Service terms",
-    example: "Can I change my price for weekends?",
+    name: "Partner terms",
+    example: "Can I change the price of my evening classes?",
     share: 0.21,
     repeat: 0.21,
     minutes: 34,
@@ -27,7 +27,7 @@ export const topics = [
   {
     id: "start",
     name: "Getting started",
-    example: "What is missing before my first job?",
+    example: "What is missing before my first visit?",
     share: 0.19,
     repeat: 0.27,
     minutes: 19,
@@ -36,7 +36,7 @@ export const topics = [
   {
     id: "account",
     name: "Account details",
-    example: "How do I update my service area?",
+    example: "How do I update my opening hours?",
     share: 0.17,
     repeat: 0.08,
     minutes: 9,
@@ -45,7 +45,7 @@ export const topics = [
   {
     id: "mismatch",
     name: "Amount mismatch",
-    example: "The amount received is not what I billed.",
+    example: "The amount received does not match my check-ins.",
     share: 0.08,
     repeat: 0.38,
     minutes: 47,
@@ -54,15 +54,15 @@ export const topics = [
 ];
 
 export const segments = [
-  { id: "solo", name: "Independent", share: 0.64 },
-  { id: "team", name: "Small team", share: 0.27 },
-  { id: "network", name: "Multi-city network", share: 0.09 },
+  { id: "solo", name: "Single location", share: 0.64 },
+  { id: "team", name: "Local group", share: 0.27 },
+  { id: "network", name: "Gym network", share: 0.09 },
 ];
 
 // Chance that a new partner reaches each step, given the step before.
 export const journeySteps = [
   { id: "joined", name: "Join", detail: "Profile approved" },
-  { id: "job", name: "First job", detail: "Within 14 days", rate: 0.81 },
+  { id: "visit", name: "First visit", detail: "Within 14 days", rate: 0.81 },
   {
     id: "paid",
     name: "First payment",
@@ -72,12 +72,12 @@ export const journeySteps = [
   {
     id: "active",
     name: "Weeks 5 to 12",
-    detail: "At least one job a week",
+    detail: "At least one visit a week",
     rate: 0.83,
   },
   {
     id: "steady",
-    name: "Steady work",
+    name: "Steady visits",
     detail: "Still active at week 26",
     rate: 0.93,
   },

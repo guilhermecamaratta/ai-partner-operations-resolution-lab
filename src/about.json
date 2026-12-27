@@ -1,0 +1,23 @@
+{
+  "segment": "Corporate wellness marketplace",
+  "brandLine": "Corporate wellness marketplace",
+  "line": "How can gyms and studios get faster answers, so they stay and grow on the platform?",
+  "company": "A fictional marketplace with three sides. Companies pay for a wellness benefit, their employees choose where to exercise, and gyms, studios and wellness spaces receive the visits and are paid for them.",
+  "people": [
+    ["Companies and HR", "Offer the wellness benefit to their teams"],
+    ["Employees", "Choose a gym or a class and check in"],
+    [
+      "Gyms, studios and wellness spaces",
+      "The partners in this study. They receive visits and payments"
+    ],
+    ["Partner support", "Answers the partners' questions"]
+  ],
+  "problem": "Every partner question follows the same route. Simple questions about payments and prices wait behind serious ones, and many new gyms and studios leave in the first weeks.",
+  "study": "It shows where new partners stop, ranks five features and designs the first one: a guide that explains each payment statement, with a person always one step away.",
+  "terms": [
+    ["Partner", "A gym, a studio or another wellness space on the platform"],
+    ["Check-in", "An employee's visit, confirmed by the partner"],
+    ["Payment statement", "The list of visits and fees behind each payment"],
+    ["Repeat contact", "The partner asks again about the same topic"]
+  ]
+}

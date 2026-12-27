@@ -330,7 +330,7 @@ export default function Prototype() {
           {needsPerson && (
             <button
               type="button"
-              className="button button--gold"
+              className="button button--sun"
               onClick={() => {
                 setConfirmed(true);
                 record(
