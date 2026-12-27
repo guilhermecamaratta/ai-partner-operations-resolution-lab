@@ -1,44 +1,9 @@
 {
-  "kind": "partners",
   "slug": "ai-partner-operations-resolution-lab",
   "title": "AI Partner Operations Resolution Lab",
   "shortName": "Partner Lab",
-  "industry": "Partner operations",
+  "industry": "partner operations",
   "port": 4413,
-  "kicker": "PARTNER EXPERIENCE / ASSISTED RESOLUTION",
-  "heading": "Resolve friction. Preserve trust.",
-  "subheading": "Design a partner support journey with verified context, human oversight and visible financial safeguards.",
-  "prompts": [
-    "Which partner cases need human review?",
-    "Why should missing evidence withhold a health score?",
-    "What counts as a verified resolution?"
-  ],
-  "features": [
-    "Twelve fictional partner profiles and a synthetic case backlog",
-    "Evidence-aware health indicators with withheld scores",
-    "Deterministic routing and financial-integrity overrides",
-    "Verified-resolution workflow with a human-help option",
-    "Operating economics simulator and read-only AI analyst"
-  ],
-  "description": "Personal product case study: AI-assisted partner operations, evidence-aware support routing, financial safeguards, verified-resolution workflows and scenario economics. Synthetic data only.",
-  "accent": "#087f7d",
-  "problem": "How can a partner platform clarify service terms efficiently without compromising access checks, human help or financial correctness?",
-  "decision": "Start with operator-reviewed clarification, route exceptions to named owners and verify outcomes before claiming efficiency.",
-  "assumptions": [
-    "Twelve generated partner profiles and a synthetic backlog snapshot",
-    "Illustrative economics: 850 monthly cases, 46% eligible and 18 minutes saved per verified completion",
-    "A $32 hourly cost and $2,600 monthly program cost; completion rates remain assumed"
-  ],
-  "guardrails": [
-    "Missing or stale evidence is not a negative health verdict.",
-    "Access checks and financial exceptions override health scores.",
-    "An AI recommendation never executes a contract, changes a payout or replaces a human decision."
-  ],
-  "workflow": [
-    "Select a fictional partner profile.",
-    "Evaluate authority, evidence and financial-risk rules.",
-    "Preserve the request for human help.",
-    "Mark evidence and the outcome window separately; never infer a real contract execution."
-  ],
+  "description": "Personal product study: partner support diagnosis, feature priorities, program economics, a guided resolution prototype and a bounded AI analyst. Synthetic data only.",
   "repo": "https://github.com/guilhermecamaratta/ai-partner-operations-resolution-lab"
 }
