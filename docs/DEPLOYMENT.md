@@ -1,6 +1,6 @@
 # Deployment
 
-**Live app:** https://guilhermecamaratta.github.io/ai-partner-operations-resolution-lab/
+**Live app:** https://guilhermecamaratta.github.io/Product_Business-Case_Partner_operations_lab/
 
 The site is on GitHub Pages. A push to `main` starts `.github/workflows/deploy-pages.yml`:
 

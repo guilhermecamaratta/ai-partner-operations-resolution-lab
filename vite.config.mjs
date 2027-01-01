@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
         },
       },
     ],
-    base: publicDemo ? "/ai-partner-operations-resolution-lab/" : "/",
+    base: publicDemo ? "/Product_Business-Case_Partner_operations_lab/" : "/",
     define: { __PUBLIC_DEMO__: JSON.stringify(publicDemo) },
     server: { hmr: false },
   };

@@ -1,5 +1,5 @@
 {
-  "name": "ai-partner-operations-resolution-lab",
+  "name": "product-business-case-partner-operations-lab",
   "version": "2.1.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,7 @@
   "author": "Guilherme Camaratta",
   "repository": {
     "type": "git",
-    "url": "https://github.com/guilhermecamaratta/ai-partner-operations-resolution-lab.git"
+    "url": "https://github.com/guilhermecamaratta/Product_Business-Case_Partner_operations_lab.git"
   },
   "engines": {
     "node": ">=22.12"
@@ -36,5 +36,5 @@
     "prettier": "3.10.3",
     "vite": "8.4.6"
   },
-  "homepage": "https://guilhermecamaratta.github.io/ai-partner-operations-resolution-lab/"
+  "homepage": "https://guilhermecamaratta.github.io/Product_Business-Case_Partner_operations_lab/"
 }

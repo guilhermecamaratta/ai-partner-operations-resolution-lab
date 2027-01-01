@@ -1,9 +1,9 @@
 {
-  "slug": "ai-partner-operations-resolution-lab",
-  "title": "AI Partner Operations Resolution Lab",
+  "slug": "Product_Business-Case_Partner_operations_lab",
+  "title": "Partner Operations Lab — Product Business Case",
   "shortName": "Partner Lab",
   "industry": "corporate wellness marketplace",
   "port": 4413,
   "description": "Product study for a fictional corporate wellness marketplace that connects companies, their employees, and gyms and studios: how to answer gyms faster so they stay. Interactive presentation, lab, prototype and AI analyst. Synthetic data only.",
-  "repo": "https://github.com/guilhermecamaratta/ai-partner-operations-resolution-lab"
+  "repo": "https://github.com/guilhermecamaratta/Product_Business-Case_Partner_operations_lab"
 }

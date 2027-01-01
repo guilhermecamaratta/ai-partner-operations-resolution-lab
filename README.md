@@ -1,8 +1,8 @@
-# AI Partner Operations Resolution Lab
+# Partner Operations Lab — Product Business Case
 
 **Corporate wellness marketplace.** How can gyms and studios get faster answers, so they stay and grow on the platform?
 
-**[Open the live app](https://guilhermecamaratta.github.io/ai-partner-operations-resolution-lab/)** | **[Download the presentation (PDF)](https://github.com/guilhermecamaratta/ai-partner-operations-resolution-lab/raw/refs/heads/main/docs/presentation.pdf)** | [Screenshots](#screenshots) | [AI analyst](#the-ai-analyst) | [Run locally](#run-locally)
+**[Open the live app](https://guilhermecamaratta.github.io/Product_Business-Case_Partner_operations_lab/)** | **[Download the presentation (PDF)](https://github.com/guilhermecamaratta/Product_Business-Case_Partner_operations_lab/raw/refs/heads/main/docs/presentation.pdf)** | [Screenshots](#screenshots) | [AI analyst](#the-ai-analyst) | [Run locally](#run-locally)
 
 ![The first slide of the presentation](docs/screenshots/presentation.jpg)
 
